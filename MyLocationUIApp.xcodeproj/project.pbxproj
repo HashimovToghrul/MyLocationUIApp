@@ -1,0 +1,688 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		CA06185E2F1441F4008054A8 /* FirebaseAI in Frameworks */ = {isa = PBXBuildFile; productRef = CA06185D2F1441F4008054A8 /* FirebaseAI */; };
+		CA0618602F1441F4008054A8 /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = CA06185F2F1441F4008054A8 /* FirebaseAnalytics */; };
+		CA0618622F1441F4008054A8 /* FirebaseAnalyticsCore in Frameworks */ = {isa = PBXBuildFile; productRef = CA0618612F1441F4008054A8 /* FirebaseAnalyticsCore */; };
+		CA0618642F1441F4008054A8 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = CA0618632F1441F4008054A8 /* FirebaseAuth */; };
+		CA0618662F1441F4008054A8 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = CA0618652F1441F4008054A8 /* FirebaseCore */; };
+		CA0618682F1441F4008054A8 /* FirebaseDatabase in Frameworks */ = {isa = PBXBuildFile; productRef = CA0618672F1441F4008054A8 /* FirebaseDatabase */; };
+		CA06186A2F1441F4008054A8 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = CA0618692F1441F4008054A8 /* FirebaseFirestore */; };
+		CA06186C2F1441F4008054A8 /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = CA06186B2F1441F4008054A8 /* FirebaseStorage */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		CA06183A2F143BEE008054A8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CA0618222F143BE9008054A8 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CA0618292F143BE9008054A8;
+			remoteInfo = MyLocationUIApp;
+		};
+		CA0618442F143BEE008054A8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CA0618222F143BE9008054A8 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CA0618292F143BE9008054A8;
+			remoteInfo = MyLocationUIApp;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		CA06182A2F143BE9008054A8 /* MyLocationUIApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MyLocationUIApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CA0618392F143BEE008054A8 /* MyLocationUIAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MyLocationUIAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		CA0618432F143BEE008054A8 /* MyLocationUIAppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MyLocationUIAppUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		CA06185A2F143E8F008054A8 /* Exceptions for "MyLocationUIApp" folder in "MyLocationUIAppTests" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				"GoogleService-Info.plist",
+			);
+			target = CA0618382F143BEE008054A8 /* MyLocationUIAppTests */;
+		};
+		CA06185B2F143E8F008054A8 /* Exceptions for "MyLocationUIApp" folder in "MyLocationUIAppUITests" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				"GoogleService-Info.plist",
+			);
+			target = CA0618422F143BEE008054A8 /* MyLocationUIAppUITests */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		CA06182C2F143BE9008054A8 /* MyLocationUIApp */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				CA06185A2F143E8F008054A8 /* Exceptions for "MyLocationUIApp" folder in "MyLocationUIAppTests" target */,
+				CA06185B2F143E8F008054A8 /* Exceptions for "MyLocationUIApp" folder in "MyLocationUIAppUITests" target */,
+			);
+			path = MyLocationUIApp;
+			sourceTree = "<group>";
+		};
+		CA06183C2F143BEE008054A8 /* MyLocationUIAppTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MyLocationUIAppTests;
+			sourceTree = "<group>";
+		};
+		CA0618462F143BEE008054A8 /* MyLocationUIAppUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MyLocationUIAppUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		CA0618272F143BE9008054A8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CA0618682F1441F4008054A8 /* FirebaseDatabase in Frameworks */,
+				CA0618602F1441F4008054A8 /* FirebaseAnalytics in Frameworks */,
+				CA0618662F1441F4008054A8 /* FirebaseCore in Frameworks */,
+				CA0618622F1441F4008054A8 /* FirebaseAnalyticsCore in Frameworks */,
+				CA06185E2F1441F4008054A8 /* FirebaseAI in Frameworks */,
+				CA06186C2F1441F4008054A8 /* FirebaseStorage in Frameworks */,
+				CA0618642F1441F4008054A8 /* FirebaseAuth in Frameworks */,
+				CA06186A2F1441F4008054A8 /* FirebaseFirestore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CA0618362F143BEE008054A8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CA0618402F143BEE008054A8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		CA0618212F143BE9008054A8 = {
+			isa = PBXGroup;
+			children = (
+				CA06182C2F143BE9008054A8 /* MyLocationUIApp */,
+				CA06183C2F143BEE008054A8 /* MyLocationUIAppTests */,
+				CA0618462F143BEE008054A8 /* MyLocationUIAppUITests */,
+				CA06182B2F143BE9008054A8 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		CA06182B2F143BE9008054A8 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				CA06182A2F143BE9008054A8 /* MyLocationUIApp.app */,
+				CA0618392F143BEE008054A8 /* MyLocationUIAppTests.xctest */,
+				CA0618432F143BEE008054A8 /* MyLocationUIAppUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		CA0618292F143BE9008054A8 /* MyLocationUIApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CA06184D2F143BEE008054A8 /* Build configuration list for PBXNativeTarget "MyLocationUIApp" */;
+			buildPhases = (
+				CA0618262F143BE9008054A8 /* Sources */,
+				CA0618272F143BE9008054A8 /* Frameworks */,
+				CA0618282F143BE9008054A8 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				CA06182C2F143BE9008054A8 /* MyLocationUIApp */,
+			);
+			name = MyLocationUIApp;
+			packageProductDependencies = (
+				CA06185D2F1441F4008054A8 /* FirebaseAI */,
+				CA06185F2F1441F4008054A8 /* FirebaseAnalytics */,
+				CA0618612F1441F4008054A8 /* FirebaseAnalyticsCore */,
+				CA0618632F1441F4008054A8 /* FirebaseAuth */,
+				CA0618652F1441F4008054A8 /* FirebaseCore */,
+				CA0618672F1441F4008054A8 /* FirebaseDatabase */,
+				CA0618692F1441F4008054A8 /* FirebaseFirestore */,
+				CA06186B2F1441F4008054A8 /* FirebaseStorage */,
+			);
+			productName = MyLocationUIApp;
+			productReference = CA06182A2F143BE9008054A8 /* MyLocationUIApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+		CA0618382F143BEE008054A8 /* MyLocationUIAppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CA0618502F143BEE008054A8 /* Build configuration list for PBXNativeTarget "MyLocationUIAppTests" */;
+			buildPhases = (
+				CA0618352F143BEE008054A8 /* Sources */,
+				CA0618362F143BEE008054A8 /* Frameworks */,
+				CA0618372F143BEE008054A8 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				CA06183B2F143BEE008054A8 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				CA06183C2F143BEE008054A8 /* MyLocationUIAppTests */,
+			);
+			name = MyLocationUIAppTests;
+			packageProductDependencies = (
+			);
+			productName = MyLocationUIAppTests;
+			productReference = CA0618392F143BEE008054A8 /* MyLocationUIAppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		CA0618422F143BEE008054A8 /* MyLocationUIAppUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CA0618532F143BEE008054A8 /* Build configuration list for PBXNativeTarget "MyLocationUIAppUITests" */;
+			buildPhases = (
+				CA06183F2F143BEE008054A8 /* Sources */,
+				CA0618402F143BEE008054A8 /* Frameworks */,
+				CA0618412F143BEE008054A8 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				CA0618452F143BEE008054A8 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				CA0618462F143BEE008054A8 /* MyLocationUIAppUITests */,
+			);
+			name = MyLocationUIAppUITests;
+			packageProductDependencies = (
+			);
+			productName = MyLocationUIAppUITests;
+			productReference = CA0618432F143BEE008054A8 /* MyLocationUIAppUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		CA0618222F143BE9008054A8 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2610;
+				LastUpgradeCheck = 2610;
+				TargetAttributes = {
+					CA0618292F143BE9008054A8 = {
+						CreatedOnToolsVersion = 26.1.1;
+					};
+					CA0618382F143BEE008054A8 = {
+						CreatedOnToolsVersion = 26.1.1;
+						TestTargetID = CA0618292F143BE9008054A8;
+					};
+					CA0618422F143BEE008054A8 = {
+						CreatedOnToolsVersion = 26.1.1;
+						TestTargetID = CA0618292F143BE9008054A8;
+					};
+				};
+			};
+			buildConfigurationList = CA0618252F143BE9008054A8 /* Build configuration list for PBXProject "MyLocationUIApp" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = CA0618212F143BE9008054A8;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				CA06185C2F1441F4008054A8 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = CA06182B2F143BE9008054A8 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				CA0618292F143BE9008054A8 /* MyLocationUIApp */,
+				CA0618382F143BEE008054A8 /* MyLocationUIAppTests */,
+				CA0618422F143BEE008054A8 /* MyLocationUIAppUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		CA0618282F143BE9008054A8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CA0618372F143BEE008054A8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CA0618412F143BEE008054A8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		CA0618262F143BE9008054A8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CA0618352F143BEE008054A8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CA06183F2F143BEE008054A8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		CA06183B2F143BEE008054A8 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CA0618292F143BE9008054A8 /* MyLocationUIApp */;
+			targetProxy = CA06183A2F143BEE008054A8 /* PBXContainerItemProxy */;
+		};
+		CA0618452F143BEE008054A8 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CA0618292F143BE9008054A8 /* MyLocationUIApp */;
+			targetProxy = CA0618442F143BEE008054A8 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		CA06184B2F143BEE008054A8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 2NFPHKT488;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		CA06184C2F143BEE008054A8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 2NFPHKT488;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		CA06184E2F143BEE008054A8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 2NFPHKT488;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.TogrulHashimov.MyLocationUIApp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		CA06184F2F143BEE008054A8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 2NFPHKT488;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.TogrulHashimov.MyLocationUIApp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		CA0618512F143BEE008054A8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 2NFPHKT488;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.TogrulHashimov.MyLocationUIAppTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MyLocationUIApp.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MyLocationUIApp";
+			};
+			name = Debug;
+		};
+		CA0618522F143BEE008054A8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 2NFPHKT488;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.TogrulHashimov.MyLocationUIAppTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MyLocationUIApp.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MyLocationUIApp";
+			};
+			name = Release;
+		};
+		CA0618542F143BEE008054A8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 2NFPHKT488;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.TogrulHashimov.MyLocationUIAppUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = MyLocationUIApp;
+			};
+			name = Debug;
+		};
+		CA0618552F143BEE008054A8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 2NFPHKT488;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.TogrulHashimov.MyLocationUIAppUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = MyLocationUIApp;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		CA0618252F143BE9008054A8 /* Build configuration list for PBXProject "MyLocationUIApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CA06184B2F143BEE008054A8 /* Debug */,
+				CA06184C2F143BEE008054A8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CA06184D2F143BEE008054A8 /* Build configuration list for PBXNativeTarget "MyLocationUIApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CA06184E2F143BEE008054A8 /* Debug */,
+				CA06184F2F143BEE008054A8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CA0618502F143BEE008054A8 /* Build configuration list for PBXNativeTarget "MyLocationUIAppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CA0618512F143BEE008054A8 /* Debug */,
+				CA0618522F143BEE008054A8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CA0618532F143BEE008054A8 /* Build configuration list for PBXNativeTarget "MyLocationUIAppUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CA0618542F143BEE008054A8 /* Debug */,
+				CA0618552F143BEE008054A8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		CA06185C2F1441F4008054A8 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.7.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		CA06185D2F1441F4008054A8 /* FirebaseAI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CA06185C2F1441F4008054A8 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAI;
+		};
+		CA06185F2F1441F4008054A8 /* FirebaseAnalytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CA06185C2F1441F4008054A8 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAnalytics;
+		};
+		CA0618612F1441F4008054A8 /* FirebaseAnalyticsCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CA06185C2F1441F4008054A8 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAnalyticsCore;
+		};
+		CA0618632F1441F4008054A8 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CA06185C2F1441F4008054A8 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		CA0618652F1441F4008054A8 /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CA06185C2F1441F4008054A8 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		CA0618672F1441F4008054A8 /* FirebaseDatabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CA06185C2F1441F4008054A8 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseDatabase;
+		};
+		CA0618692F1441F4008054A8 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CA06185C2F1441F4008054A8 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		CA06186B2F1441F4008054A8 /* FirebaseStorage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CA06185C2F1441F4008054A8 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseStorage;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = CA0618222F143BE9008054A8 /* Project object */;
+}
