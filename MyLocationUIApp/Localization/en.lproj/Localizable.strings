@@ -1,0 +1,129 @@
+/* 
+  Localizable.strings (English)
+  MyLocationUIApp
+*/
+
+// Main Screen
+"location_app" = "Location App";
+"my_locations" = "My Locations";
+"add_location" = "Add Location";
+
+// Settings
+"settings" = "Settings";
+"preferences" = "Preferences";
+"language" = "Language";
+"permissions" = "Permissions";
+"location_permission_status" = "Location Permission Status";
+"legal" = "Legal";
+"privacy_and_policy" = "Privacy and Policy";
+"terms" = "Terms";
+"account" = "Account";
+"account_info" = "Account";
+"signed_in_as" = "Signed in as";
+"not_signed_in" = "Not signed in";
+"sign_in_to_sync" = "Sign in to sync your data";
+"log_out" = "Log Out";
+"select_language" = "Select Language";
+"edit" = "Edit";
+"done" = "Done";
+
+// Location Permission Status
+"not_determined" = "Not Determined";
+"restricted" = "Restricted";
+"denied" = "Denied";
+"authorized_when_in_use" = "Authorized When In Use";
+"authorized_always" = "Authorized Always";
+"unknown" = "Unknown";
+"open_settings" = "Open Settings";
+
+// Add Location
+"add_location_title" = "Add Location";
+"location_title" = "Location Title";
+"enter_location_title" = "Enter location title";
+"coordinates" = "Coordinates";
+"address" = "Address";
+"save_location" = "Save Location";
+"use_my_location" = "Use My Location";
+"tap_map_drop_pin" = "Tap on map to drop a pin, or wait for GPS location";
+"tap_map_drop_pin_hint" = "Tap on map to drop a pin";
+
+// My Locations
+"my_locations_title" = "My Locations";
+"no_locations_saved" = "No Locations Saved";
+"tap_add_location_first" = "Tap 'Add Location' to save your first location";
+"location_details" = "Location Details";
+"saved" = "Saved";
+"share" = "Share";
+"share_location" = "Share Location";
+"navigate_to_location" = "Navigate";
+"latitude" = "Latitude";
+"longitude" = "Longitude";
+
+// Folders
+"add_folder" = "Add Folder";
+"folder_name" = "Folder Name";
+"enter_folder_name" = "Enter folder name";
+"folders" = "Folders";
+"no_folders" = "No Folders";
+"add_to_folder" = "Add to Folder";
+"remove_from_folder" = "Remove from Folder";
+"delete_folder" = "Delete Folder";
+"delete_folder_confirm" = "Are you sure you want to delete this folder? All locations in this folder will be unassigned.";
+"create_folder" = "Create Folder";
+"folder_created" = "Folder Created";
+"change_folder" = "Change Folder";
+"add_locations_to_folder" = "Add Locations";
+"no_locations_available" = "No Locations Available";
+"all_locations_in_folder" = "All your locations are already in this folder";
+"tap_add_to_add_locations" = "Tap + to add locations to this folder";
+"select" = "Select";
+"add_selected" = "Add Selected";
+
+// Password
+"forgot_password" = "Forgot Password";
+"enter_email_for_reset" = "Enter your email address and we'll send you a link to reset your password.";
+"send_reset_email" = "Send Reset Email";
+"password_reset" = "Password Reset";
+"password_reset_email_sent" = "Password reset email has been sent. Please check your inbox.";
+"change_password" = "Change Password";
+"current_password" = "Current Password";
+"new_password" = "New Password";
+"confirm_new_password" = "Confirm New Password";
+"password_details" = "Password Details";
+"password_changed_successfully" = "Your password has been changed successfully.";
+"passwords_do_not_match" = "Passwords do not match.";
+"password_too_short" = "Password must be at least 6 characters long.";
+"success" = "Success";
+"ok" = "OK";
+"save" = "Save";
+"reset_password" = "Reset Password";
+"reset_password_confirmation" = "A password reset email will be sent to your registered email address.";
+"error_occurred" = "An error occurred. Please try again.";
+
+// Alerts
+"log_out_confirm" = "Are you sure you want to log out?";
+"cancel" = "Cancel";
+
+// Onboarding
+"onboarding_welcome_title" = "Welcome to Location App";
+"onboarding_welcome_description" = "Track and save your favorite locations with ease";
+"onboarding_save_title" = "Save Your Places";
+"onboarding_save_description" = "Drop pins on the map and save locations with custom titles";
+"onboarding_sync_title" = "Access Anywhere";
+"onboarding_sync_description" = "Sign in to sync your locations across all your devices";
+"skip" = "Skip";
+"previous" = "Previous";
+"next" = "Next";
+"get_started" = "Get Started";
+
+// Login
+"login_app_title" = "Location App";
+"login_subtitle" = "Sign in to sync your locations";
+"email" = "Email";
+"password" = "Password";
+"sign_in" = "Sign In";
+"sign_up" = "Sign Up";
+"already_have_account" = "Already have an account? Sign In";
+"dont_have_account" = "Don't have an account? Sign Up";
+"or" = "OR";
+"continue_without_account" = "Continue Without Account";

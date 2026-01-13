@@ -11,9 +11,12 @@ import Firebase
 
 @main
 struct MyLocationUIAppApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) var delegate
+    
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
-            Item.self,
+            LocationModel.self,
+            FolderModel.self,
         ])
         let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
 
@@ -25,12 +28,12 @@ struct MyLocationUIAppApp: App {
     }()
     
     init() {
-           FirebaseApp.configure()   // ← Firebase BURADA start olur
-       }
+        FirebaseApp.configure()   
+    }
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootView()
         }
         .modelContainer(sharedModelContainer)
     }

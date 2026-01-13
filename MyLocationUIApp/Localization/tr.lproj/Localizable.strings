@@ -1,0 +1,129 @@
+/* 
+  Localizable.strings (Turkish)
+  MyLocationUIApp
+*/
+
+// Main Screen
+"location_app" = "Konum Uygulaması";
+"my_locations" = "Konumlarım";
+"add_location" = "Konum Ekle";
+
+// Settings
+"settings" = "Ayarlar";
+"preferences" = "Tercihler";
+"language" = "Dil";
+"permissions" = "İzinler";
+"location_permission_status" = "Konum İzni Durumu";
+"legal" = "Yasal";
+"privacy_and_policy" = "Gizlilik Politikası";
+"terms" = "Şartlar";
+"account" = "Hesap";
+"account_info" = "Hesap";
+"signed_in_as" = "Giriş yapıldı";
+"not_signed_in" = "Giriş yapılmadı";
+"sign_in_to_sync" = "Verilerinizi senkronize etmek için giriş yapın";
+"log_out" = "Çıkış Yap";
+"select_language" = "Dil Seç";
+"edit" = "Düzenle";
+"done" = "Tamam";
+
+// Location Permission Status
+"not_determined" = "Belirlenmedi";
+"restricted" = "Kısıtlı";
+"denied" = "Reddedildi";
+"authorized_when_in_use" = "Kullanım Sırasında İzin Verildi";
+"authorized_always" = "Her Zaman İzin Verildi";
+"unknown" = "Bilinmiyor";
+"open_settings" = "Ayarları Aç";
+
+// Add Location
+"add_location_title" = "Konum Ekle";
+"location_title" = "Konum Başlığı";
+"enter_location_title" = "Konum başlığı girin";
+"coordinates" = "Koordinatlar";
+"address" = "Adres";
+"save_location" = "Konumu Kaydet";
+"use_my_location" = "Konumumu Kullan";
+"tap_map_drop_pin" = "Haritaya pin bırakmak için dokunun veya GPS konumunu bekleyin";
+"tap_map_drop_pin_hint" = "Haritaya pin bırakmak için dokunun";
+
+// My Locations
+"my_locations_title" = "Konumlarım";
+"no_locations_saved" = "Kaydedilmiş Konum Yok";
+"tap_add_location_first" = "İlk konumunuzu kaydetmek için 'Konum Ekle' düğmesine basın";
+"location_details" = "Konum Detayları";
+"saved" = "Kaydedildi";
+"share" = "Paylaş";
+"share_location" = "Konumu Paylaş";
+"navigate_to_location" = "Yol Tarifi";
+"latitude" = "Enlem";
+"longitude" = "Boylam";
+
+// Folders
+"add_folder" = "Klasör Ekle";
+"folder_name" = "Klasör Adı";
+"enter_folder_name" = "Klasör adı girin";
+"folders" = "Klasörler";
+"no_folders" = "Klasör Yok";
+"add_to_folder" = "Klasöre Ekle";
+"remove_from_folder" = "Klasörden Çıkar";
+"delete_folder" = "Klasörü Sil";
+"delete_folder_confirm" = "Bu klasörü silmek istediğinize emin misiniz? Bu klasördeki tüm konumlar atanmamış olacak.";
+"create_folder" = "Klasör Oluştur";
+"folder_created" = "Klasör Oluşturuldu";
+"change_folder" = "Klasörü Değiştir";
+"add_locations_to_folder" = "Konum Ekle";
+"no_locations_available" = "Kullanılabilir Konum Yok";
+"all_locations_in_folder" = "Tüm konumlarınız zaten bu klasörde";
+"tap_add_to_add_locations" = "Bu klasöre konum eklemek için + düğmesine basın";
+"select" = "Seç";
+"add_selected" = "Seçilenleri Ekle";
+
+// Password
+"forgot_password" = "Şifremi Unuttum";
+"enter_email_for_reset" = "E-posta adresinizi girin, size şifre sıfırlama bağlantısı göndereceğiz.";
+"send_reset_email" = "Sıfırlama E-postası Gönder";
+"password_reset" = "Şifre Sıfırlama";
+"password_reset_email_sent" = "Şifre sıfırlama e-postası gönderildi. Lütfen gelen kutunuzu kontrol edin.";
+"change_password" = "Şifreyi Değiştir";
+"current_password" = "Mevcut Şifre";
+"new_password" = "Yeni Şifre";
+"confirm_new_password" = "Yeni Şifreyi Onayla";
+"password_details" = "Şifre Detayları";
+"password_changed_successfully" = "Şifreniz başarıyla değiştirildi.";
+"passwords_do_not_match" = "Şifreler eşleşmiyor.";
+"password_too_short" = "Şifre en az 6 karakter uzunluğunda olmalıdır.";
+"success" = "Başarılı";
+"ok" = "Tamam";
+"save" = "Kaydet";
+"reset_password" = "Şifreyi Sıfırla";
+"reset_password_confirmation" = "Şifre sıfırlama e-postası kayıtlı e-posta adresinize gönderilecektir.";
+"error_occurred" = "Bir hata oluştu. Lütfen tekrar deneyin.";
+
+// Alerts
+"log_out_confirm" = "Çıkış yapmak istediğinize emin misiniz?";
+"cancel" = "İptal";
+
+// Onboarding
+"onboarding_welcome_title" = "Konum Uygulamasına Hoş Geldiniz";
+"onboarding_welcome_description" = "Favori konumlarınızı kolayca takip edin ve kaydedin";
+"onboarding_save_title" = "Yerlerinizi Kaydedin";
+"onboarding_save_description" = "Haritaya pin bırakın ve özel başlıklarla konumları kaydedin";
+"onboarding_sync_title" = "Her Yerden Erişin";
+"onboarding_sync_description" = "Konumlarınızı tüm cihazlarınızda senkronize etmek için giriş yapın";
+"skip" = "Atla";
+"previous" = "Önceki";
+"next" = "Sonraki";
+"get_started" = "Başlayın";
+
+// Login
+"login_app_title" = "Konum Uygulaması";
+"login_subtitle" = "Konumlarınızı senkronize etmek için giriş yapın";
+"email" = "E-posta";
+"password" = "Şifre";
+"sign_in" = "Giriş Yap";
+"sign_up" = "Kayıt Ol";
+"already_have_account" = "Zaten hesabınız var mı? Giriş Yap";
+"dont_have_account" = "Hesabınız yok mu? Kayıt Ol";
+"or" = "VEYA";
+"continue_without_account" = "Hesap Olmadan Devam Et";
