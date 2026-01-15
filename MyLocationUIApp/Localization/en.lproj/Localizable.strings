@@ -49,8 +49,11 @@
 
 // My Locations
 "my_locations_title" = "My Locations";
+"search_locations" = "Search locations";
 "no_locations_saved" = "No Locations Saved";
 "tap_add_location_first" = "Tap 'Add Location' to save your first location";
+"no_search_results" = "No Results Found";
+"try_different_search" = "Try a different search term";
 "location_details" = "Location Details";
 "saved" = "Saved";
 "share" = "Share";

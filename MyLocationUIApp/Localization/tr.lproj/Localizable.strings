@@ -49,8 +49,11 @@
 
 // My Locations
 "my_locations_title" = "Konumlarım";
+"search_locations" = "Konumları ara";
 "no_locations_saved" = "Kaydedilmiş Konum Yok";
 "tap_add_location_first" = "İlk konumunuzu kaydetmek için 'Konum Ekle' düğmesine basın";
+"no_search_results" = "Sonuç Bulunamadı";
+"try_different_search" = "Farklı bir arama terimi deneyin";
 "location_details" = "Konum Detayları";
 "saved" = "Kaydedildi";
 "share" = "Paylaş";

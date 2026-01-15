@@ -69,6 +69,16 @@ class FirebaseSyncService: ObservableObject {
         }
     }
     
+    // Delete location from Firebase
+    func deleteLocationFromFirebase(locationId: String, userId: String) async throws {
+        guard networkMonitor.isConnected else {
+            return
+        }
+        
+        try await db.collection("users").document(userId)
+            .collection("locations").document(locationId).delete()
+    }
+    
     // Get pending locations from SwiftData for current user
     func getPendingLocations(context: ModelContext, userId: String) -> [LocationModel] {
         let descriptor = FetchDescriptor<LocationModel>(
@@ -111,12 +121,113 @@ class FirebaseSyncService: ObservableObject {
                 let pendingFolders = getPendingFolders(context: context, userId: userId)
                 
                 for folder in pendingFolders {
-                    try await saveFolderToFirebase(folder, userId: userId)
+                    try await saveFolderToFirebase(folder, userId: userId, context: context)
                     folder.needsSync = false
                     try context.save()
                 }
             } catch {
                 print("Failed to sync folders: \(error.localizedDescription)")
+            }
+        }
+    }
+    
+    // Sync local-only data (userId = nil) to Firebase when user signs in
+    func syncLocalDataToFirebase(context: ModelContext) async {
+        guard let userId = Auth.auth().currentUser?.uid else {
+            return
+        }
+        
+        do {
+            // Find all local-only locations (userId = nil)
+            let localLocations = try context.fetch(
+                FetchDescriptor<LocationModel>(
+                    predicate: #Predicate<LocationModel> { $0.userId == nil }
+                )
+            )
+            
+            // Update userId and mark for sync
+            for location in localLocations {
+                location.userId = userId
+                location.needsSync = true
+            }
+            
+            // Find all local-only folders (userId = nil)
+            let localFolders = try context.fetch(
+                FetchDescriptor<FolderModel>(
+                    predicate: #Predicate<FolderModel> { $0.userId == nil }
+                )
+            )
+            
+            // Update userId and mark for sync
+            for folder in localFolders {
+                folder.userId = userId
+                folder.needsSync = true
+            }
+            
+            // Save changes immediately so locations become visible
+            try context.save()
+            
+            // Now sync all pending data to Firebase (if online)
+            if networkMonitor.isConnected {
+                // Wait for folders to sync first
+                await syncPendingFoldersAsync(context: context)
+                // Then sync locations
+                await syncPendingLocationsAsync(context: context)
+            }
+        } catch {
+            print("Failed to sync local data to Firebase: \(error.localizedDescription)")
+        }
+    }
+    
+    // Async version of syncPendingFolders
+    private func syncPendingFoldersAsync(context: ModelContext) async {
+        guard networkMonitor.isConnected,
+              let userId = Auth.auth().currentUser?.uid else {
+            return
+        }
+        
+        do {
+            let pendingFolders = getPendingFolders(context: context, userId: userId)
+            
+            for folder in pendingFolders {
+                try await saveFolderToFirebase(folder, userId: userId, context: context)
+                folder.needsSync = false
+                try context.save()
+            }
+        } catch {
+            print("Failed to sync folders: \(error.localizedDescription)")
+        }
+    }
+    
+    // Async version of syncPendingLocations
+    private func syncPendingLocationsAsync(context: ModelContext) async {
+        
+        guard networkMonitor.isConnected,
+              let userId = Auth.auth().currentUser?.uid else {
+            return
+        }
+        
+        isSyncing = true
+        
+        do {
+            // Get pending locations from SwiftData for this user
+            let pendingLocations = getPendingLocations(context: context, userId: userId)
+            
+            for location in pendingLocations {
+                try await saveLocationToFirebase(location, userId: userId)
+                // Mark as synced
+                location.needsSync = false
+                try context.save()
+            }
+            
+            await MainActor.run {
+                isSyncing = false
+                lastSyncDate = Date()
+            }
+        } catch {
+            await MainActor.run {
+                isSyncing = false
+                print("Sync error: \(error.localizedDescription)")
             }
         }
     }
@@ -169,8 +280,12 @@ class FirebaseSyncService: ObservableObject {
             // Load folders from Firebase
             let firestoreFolders = try await loadFoldersFromFirebase(userId: userId)
             
-            // Get existing folders from SwiftData
-            let existingFolders = try context.fetch(FetchDescriptor<FolderModel>())
+            // Get existing folders from SwiftData for this user only (strict isolation)
+            let existingFolders = try context.fetch(
+                FetchDescriptor<FolderModel>(
+                    predicate: #Predicate<FolderModel> { $0.userId == userId }
+                )
+            )
             let existingFirebaseIds = Set(existingFolders.compactMap { $0.firebaseId })
             
             // Add new folders from Firebase that don't exist locally
@@ -211,12 +326,20 @@ class FirebaseSyncService: ObservableObject {
             // Load locations from Firebase
             let firestoreLocations = try await loadLocationsFromFirebase(userId: userId)
             
-            // Get existing locations from SwiftData
-            let existingLocations = try context.fetch(FetchDescriptor<LocationModel>())
+            // Get existing locations from SwiftData for this user only (strict isolation)
+            let existingLocations = try context.fetch(
+                FetchDescriptor<LocationModel>(
+                    predicate: #Predicate<LocationModel> { $0.userId == userId }
+                )
+            )
             let existingFirebaseIds = Set(existingLocations.compactMap { $0.firebaseId })
             
-            // Get existing folders to match by firebaseId
-            let existingFolders = try context.fetch(FetchDescriptor<FolderModel>())
+            // Get existing folders for this user only to match by firebaseId (strict isolation)
+            let existingFolders = try context.fetch(
+                FetchDescriptor<FolderModel>(
+                    predicate: #Predicate<FolderModel> { $0.userId == userId }
+                )
+            )
             let folderIdMap: [String: FolderModel] = Dictionary(uniqueKeysWithValues: existingFolders.compactMap { folder in
                 guard let firebaseId = folder.firebaseId else { return nil }
                 return (firebaseId, folder)
@@ -268,7 +391,7 @@ class FirebaseSyncService: ObservableObject {
     // MARK: - Folder Sync Methods
     
     // Save folder to Firebase
-    func saveFolderToFirebase(_ folder: FolderModel, userId: String) async throws {
+    func saveFolderToFirebase(_ folder: FolderModel, userId: String, context: ModelContext) async throws {
         guard networkMonitor.isConnected else {
             throw NSError(domain: "NetworkError", code: -1, userInfo: [NSLocalizedDescriptionKey: "No internet connection"])
         }
@@ -282,6 +405,7 @@ class FirebaseSyncService: ObservableObject {
         try docRef.setData(from: firestoreFolder)
         
         folder.firebaseId = folderId
+        try context.save()
         lastSyncDate = Date()
     }
     

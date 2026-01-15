@@ -28,8 +28,10 @@ struct AddLocationToFolderView: View {
         let filteredLocations: [LocationModel]
         
         if let userId = currentUserId {
-            filteredLocations = allLocations.filter { $0.userId == userId || $0.userId == nil }
+            // User is logged in: ONLY show their locations (strict isolation)
+            filteredLocations = allLocations.filter { $0.userId == userId }
         } else {
+            // User is not logged in: only show local-only locations (no userId)
             filteredLocations = allLocations.filter { $0.userId == nil }
         }
         

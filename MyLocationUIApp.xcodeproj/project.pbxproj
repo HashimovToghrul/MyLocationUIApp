@@ -69,11 +69,6 @@
 			path = MyLocationUIAppTests;
 			sourceTree = "<group>";
 		};
-		CA0618462F143BEE008054A8 /* MyLocationUIAppUITests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = MyLocationUIAppUITests;
-			sourceTree = "<group>";
-		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -111,7 +106,6 @@
 			children = (
 				CA06182C2F143BE9008054A8 /* MyLocationUIApp */,
 				CA06183C2F143BEE008054A8 /* MyLocationUIAppTests */,
-				CA0618462F143BEE008054A8 /* MyLocationUIAppUITests */,
 				CA06182B2F143BE9008054A8 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -191,9 +185,6 @@
 			);
 			dependencies = (
 				CA0618452F143BEE008054A8 /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				CA0618462F143BEE008054A8 /* MyLocationUIAppUITests */,
 			);
 			name = MyLocationUIAppUITests;
 			packageProductDependencies = (

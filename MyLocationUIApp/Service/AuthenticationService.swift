@@ -50,8 +50,13 @@ class AuthenticationViewModel: ObservableObject {
                 if let error = error {
                     self?.errorMessage = error.localizedDescription
                 } else if result != nil {
+                    let wasNotAuthenticated = !(self?.isAuthenticated ?? true)
                     self?.isAuthenticated = true
                     self?.currentUser = result?.user
+                    // Post notification when user signs in
+                    if wasNotAuthenticated {
+                        NotificationCenter.default.post(name: .userDidSignIn, object: nil)
+                    }
                 }
             }
         }
@@ -67,8 +72,13 @@ class AuthenticationViewModel: ObservableObject {
                 if let error = error {
                     self?.errorMessage = error.localizedDescription
                 } else if result != nil {
+                    let wasNotAuthenticated = !(self?.isAuthenticated ?? true) 
                     self?.isAuthenticated = true
                     self?.currentUser = result?.user
+                    // Post notification when user signs up
+                    if wasNotAuthenticated {
+                        NotificationCenter.default.post(name: .userDidSignIn, object: nil)
+                    }
                 }
             }
         }

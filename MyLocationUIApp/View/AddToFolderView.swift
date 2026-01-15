@@ -10,11 +10,16 @@ import SwiftData
 
 struct AddToFolderView: View {
     let location: LocationModel
+    @ObservedObject var folderViewModel: FolderViewModel
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     @EnvironmentObject var authViewModel: AuthenticationViewModel
-    @StateObject private var folderViewModel = FolderViewModel()
     @ObservedObject private var localizationManager = LocalizationManager.shared
+    
+    init(location: LocationModel, folderViewModel: FolderViewModel) {
+        self.location = location
+        self._folderViewModel = ObservedObject(wrappedValue: folderViewModel)
+    }
     
     var body: some View {
         NavigationStack {
@@ -69,15 +74,11 @@ struct AddToFolderView: View {
                 }
             }
         }
-        .onAppear {
-            folderViewModel.authViewModel = authViewModel
-            folderViewModel.loadFolders(context: modelContext)
-        }
         .localized()
     }
 }
 
 #Preview {
-    AddToFolderView(location: LocationModel(latitude: 40.7128, longitude: -74.0060, timestamp: Date(), name: "Test"))
+    AddToFolderView(location: LocationModel(latitude: 40.7128, longitude: -74.0060, timestamp: Date(), name: "Test"), folderViewModel: FolderViewModel())
         .modelContainer(for: [LocationModel.self, FolderModel.self], inMemory: true)
 }

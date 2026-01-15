@@ -34,8 +34,8 @@ struct SettingsView: View {
                     HStack {
                         Image(systemName: "person.circle.fill")
                             .foregroundColor(.blue)
-                            .font(.title2)
-                        VStack(alignment: .leading, spacing: 4) {
+                            .font(.title3)
+                        VStack(alignment: .leading, spacing: 2) {
                             Text("signed_in_as".localized)
                                 .font(.caption)
                                 .foregroundColor(.secondary)
@@ -44,26 +44,19 @@ struct SettingsView: View {
                                 .foregroundColor(.primary)
                         }
                     }
-                    .padding(.vertical, 4)
                     
                     // Change Password
                     Button(action: {
                         showChangePassword = true
                     }) {
-                        HStack {
-                            Image(systemName: "key.fill")
-                            Text("change_password".localized)
-                        }
+                        Label("change_password".localized, systemImage: "key.fill")
                     }
                     
                     // Reset Password
                     Button(action: {
                         showResetPassword = true
                     }) {
-                        HStack {
-                            Image(systemName: "arrow.clockwise.circle.fill")
-                            Text("reset_password".localized)
-                        }
+                        Label("reset_password".localized, systemImage: "arrow.clockwise.circle.fill")
                     }
                 } else {
                     // Show sign in prompt if not signed in
@@ -76,8 +69,8 @@ struct SettingsView: View {
                         HStack {
                             Image(systemName: "person.circle.fill")
                                 .foregroundColor(.blue)
-                                .font(.title2)
-                            VStack(alignment: .leading, spacing: 4) {
+                                .font(.title3)
+                            VStack(alignment: .leading, spacing: 2) {
                                 Text("not_signed_in".localized)
                                     .font(.caption)
                                     .foregroundColor(.secondary)
@@ -91,7 +84,6 @@ struct SettingsView: View {
                                 .font(.caption)
                         }
                     }
-                    .padding(.vertical, 4)
                 }
             } header: {
                 Text("account_info".localized)
@@ -103,11 +95,10 @@ struct SettingsView: View {
                     showLanguageSelection = true
                 }) {
                     HStack {
-                        Image(systemName: "globe")
-                            .foregroundColor(.blue)
-                        Text("language".localized)
+                        Label("language".localized, systemImage: "globe")
+                            .foregroundColor(.primary)
                         Spacer()
-                        HStack {
+                        HStack(spacing: 6) {
                             Text(settingsViewModel.selectedLanguage.flag)
                             Text(settingsViewModel.selectedLanguage.displayName)
                                 .foregroundColor(.secondary)
@@ -152,29 +143,15 @@ struct SettingsView: View {
                 Button(action: {
                     showPrivacyPolicy = true
                 }) {
-                    HStack {
-                        Image(systemName: "hand.raised.fill")
-                            .foregroundColor(.blue)
-                        Text("privacy_and_policy".localized)
-                        Spacer()
-                        Image(systemName: "chevron.right")
-                            .foregroundColor(.secondary)
-                            .font(.caption)
-                    }
+                    Label("privacy_and_policy".localized, systemImage: "hand.raised.fill")
+                        .foregroundColor(.primary)
                 }
                 
                 Button(action: {
                     showTerms = true
                 }) {
-                    HStack {
-                        Image(systemName: "doc.text.fill")
-                            .foregroundColor(.blue)
-                        Text("terms".localized)
-                        Spacer()
-                        Image(systemName: "chevron.right")
-                            .foregroundColor(.secondary)
-                            .font(.caption)
-                    }
+                    Label("terms".localized, systemImage: "doc.text.fill")
+                        .foregroundColor(.primary)
                 }
             } header: {
                 Text("legal".localized)
@@ -185,10 +162,7 @@ struct SettingsView: View {
                 Button(role: .destructive, action: {
                     showLogoutAlert = true
                 }) {
-                    HStack {
-                        Image(systemName: "rectangle.portrait.and.arrow.right")
-                        Text("log_out".localized)
-                    }
+                    Label("log_out".localized, systemImage: "rectangle.portrait.and.arrow.right")
                 }
             }
         }

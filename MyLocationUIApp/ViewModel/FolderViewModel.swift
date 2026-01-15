@@ -23,9 +23,9 @@ class FolderViewModel: ObservableObject {
         
         let descriptor: FetchDescriptor<FolderModel>
         if let userId = currentUserId {
-            // User is logged in: only show their folders
+            // User is logged in: ONLY show their folders (strict isolation)
             descriptor = FetchDescriptor<FolderModel>(
-                predicate: #Predicate<FolderModel> { $0.userId == userId || $0.userId == nil },
+                predicate: #Predicate<FolderModel> { $0.userId == userId },
                 sortBy: [SortDescriptor(\.timestamp, order: .reverse)]
             )
         } else {
@@ -46,7 +46,8 @@ class FolderViewModel: ObservableObject {
     func createFolder(name: String, context: ModelContext) {
         let isUserSignedIn = authViewModel?.isUserSignedIn ?? false
         let userId = isUserSignedIn ? authViewModel?.userId : nil
-        let needsSync = isUserSignedIn && networkMonitor.isConnected
+        // needsSync should be true if user is signed in but NOT connected (will sync when connection is restored)
+        let needsSync = isUserSignedIn && !networkMonitor.isConnected
         
         let folder = FolderModel(
             name: name,
@@ -66,18 +67,18 @@ class FolderViewModel: ObservableObject {
                 if networkMonitor.isConnected {
                     Task {
                         do {
-                            try await syncService.saveFolderToFirebase(folder, userId: userId)
+                            try await syncService.saveFolderToFirebase(folder, userId: userId, context: context)
+                            // Mark as synced
                             folder.needsSync = false
                             try context.save()
                         } catch {
+                            // Mark as needing sync for later (sync failed)
                             folder.needsSync = true
                             try context.save()
                         }
                     }
-                } else {
-                    folder.needsSync = true
-                    try context.save()
                 }
+                // If offline, needsSync is already set to true in the initializer
             }
         } catch {
             errorMessage = "Failed to create folder: \(error.localizedDescription)"

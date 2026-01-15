@@ -11,59 +11,46 @@ import SwiftData
 struct ContentView: View {
     @ObservedObject private var localizationManager = LocalizationManager.shared
     @EnvironmentObject var authViewModel: AuthenticationViewModel
+    @Environment(\.modelContext) private var modelContext
     
     var body: some View {
         NavigationStack {
-            VStack(spacing: 30) {
+            VStack(spacing: 20) {
                 NavigationLink(destination: MyLocationsView()) {
-                    HStack {
-                        Image(systemName: "list.bullet")
-                            .font(.title2)
-                            .foregroundColor(.white)
-                        Text("my_locations".localized)
-                            .font(.title2)
-                            .fontWeight(.semibold)
-                            .foregroundColor(.white)
-                    }
-                    .frame(maxWidth: .infinity)
-                    .padding()
-                    .background(Color.blue)
-                    .cornerRadius(12)
+                    Label("my_locations".localized, systemImage: "list.bullet")
+                        .font(.title3)
+                        .fontWeight(.semibold)
+                        .foregroundColor(.white)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 16)
+                        .background(Color.blue)
+                        .cornerRadius(12)
                 }
                 
                 NavigationLink(destination: FoldersView()) {
-                    HStack {
-                        Image(systemName: "folder.fill")
-                            .font(.title2)
-                            .foregroundColor(.white)
-                        Text("folders".localized)
-                            .font(.title2)
-                            .fontWeight(.semibold)
-                            .foregroundColor(.white)
-                    }
-                    .frame(maxWidth: .infinity)
-                    .padding()
-                    .background(Color.orange)
-                    .cornerRadius(12)
+                    Label("folders".localized, systemImage: "folder.fill")
+                        .font(.title3)
+                        .fontWeight(.semibold)
+                        .foregroundColor(.white)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 16)
+                        .background(Color.orange)
+                        .cornerRadius(12)
                 }
                 
                 NavigationLink(destination: AddLocationView()) {
-                    HStack {
-                        Image(systemName: "plus.circle.fill")
-                            .font(.title2)
-                            .foregroundColor(.white)
-                        Text("add_location".localized)
-                            .font(.title2)
-                            .fontWeight(.semibold)
-                            .foregroundColor(.white)
-                    }
-                    .frame(maxWidth: .infinity)
-                    .padding()
-                    .background(Color.green)
-                    .cornerRadius(12)
+                    Label("add_location".localized, systemImage: "plus.circle.fill")
+                        .font(.title3)
+                        .fontWeight(.semibold)
+                        .foregroundColor(.white)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 16)
+                        .background(Color.green)
+                        .cornerRadius(12)
                 }
             }
-            .padding()
+            .padding(.horizontal, 20)
+            .padding(.top, 8)
             .navigationTitle("location_app".localized)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
@@ -75,6 +62,20 @@ struct ContentView: View {
             }
         }
         .localized()
+        .onReceive(NotificationCenter.default.publisher(for: .userDidSignIn)) { _ in
+            // Sync local data to Firebase when user signs in (from any screen)
+            Task {
+                // First, sync all local-only data (userId = nil) to Firebase
+                await FirebaseSyncService.shared.syncLocalDataToFirebase(context: modelContext)
+                
+                // Then, sync from Firebase to get any cloud data
+                do {
+                    try await FirebaseSyncService.shared.syncFromFirebase(context: modelContext)
+                } catch {
+                    print("Failed to sync from Firebase after sign in: \(error.localizedDescription)")
+                }
+            }
+        }
     }
 }
 

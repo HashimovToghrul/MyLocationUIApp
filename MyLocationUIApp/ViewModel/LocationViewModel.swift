@@ -25,8 +25,10 @@ class LocationViewModel: ObservableObject {
     private let networkMonitor = NetworkMonitor.shared
     var authViewModel: AuthenticationViewModel?
     private var cancellables = Set<AnyCancellable>()
-    // Using MKReverseGeocodingRequest for reverse geocoding (MapKit API)
-    // This replaces the deprecated CLGeocoder.reverseGeocodeLocation in iOS 26.0
+    // Using CLGeocoder for reverse geocoding (public iOS API)
+    // Note: CLGeocoder is deprecated in iOS 26.0 but still a public, supported API
+    // This is safer than using private APIs like MKReverseGeocodingRequest
+    private let geocoder = CLGeocoder()
     
     init(locationService: LocationService = LocationService(), authViewModel: AuthenticationViewModel? = nil) {
         self.locationService = locationService
@@ -77,12 +79,15 @@ class LocationViewModel: ObservableObject {
         let isUserSignedIn = authViewModel?.isUserSignedIn ?? false
         let userId = isUserSignedIn ? authViewModel?.userId : nil
         
+        // needsSync should be true if user is signed in but NOT connected (will sync when connection is restored)
+        let needsSync = isUserSignedIn && !NetworkMonitor.shared.isConnected
+        
         let locationModel = LocationModel(
             latitude: location.coordinate.latitude,
             longitude: location.coordinate.longitude,
             timestamp: Date(),
             name: locationName,
-            needsSync: false,
+            needsSync: needsSync,
             firebaseId: nil,
             userId: userId
         )
@@ -99,17 +104,17 @@ class LocationViewModel: ObservableObject {
                     Task {
                         do {
                             try await syncService.saveLocationToFirebase(locationModel, userId: userId)
+                            // Mark as synced
                             locationModel.needsSync = false
                             try context.save()
                         } catch {
+                            // Mark as needing sync for later (sync failed)
                             locationModel.needsSync = true
                             try context.save()
                         }
                     }
-                } else {
-                    locationModel.needsSync = true
-                    try context.save()
                 }
+                // If offline, needsSync is already set to true in the initializer
             }
         } catch {
             errorMessage = "Failed to save location: \(error.localizedDescription)"
@@ -118,7 +123,8 @@ class LocationViewModel: ObservableObject {
     
     func saveLocation(latitude: Double, longitude: Double, title: String, context: ModelContext) {
         let isUserSignedIn = authViewModel?.isUserSignedIn ?? false
-        let needsSync = isUserSignedIn && NetworkMonitor.shared.isConnected
+        // needsSync should be true if user is signed in but NOT connected (will sync when connection is restored)
+        let needsSync = isUserSignedIn && !NetworkMonitor.shared.isConnected
         let userId = isUserSignedIn ? authViewModel?.userId : nil
         
         let locationModel = LocationModel(
@@ -147,16 +153,13 @@ class LocationViewModel: ObservableObject {
                             locationModel.needsSync = false
                             try context.save()
                         } catch {
-                            // Mark as needing sync for later
+                            // Mark as needing sync for later (sync failed)
                             locationModel.needsSync = true
                             try context.save()
                         }
                     }
-                } else {
-                    // Mark as needing sync when connection is restored
-                    locationModel.needsSync = true
-                    try context.save()
                 }
+                // If offline, needsSync is already set to true in the initializer
             }
         } catch {
             errorMessage = "Failed to save location: \(error.localizedDescription)"
@@ -169,9 +172,9 @@ class LocationViewModel: ObservableObject {
         
         let descriptor: FetchDescriptor<LocationModel>
         if let userId = currentUserId {
-            // User is logged in: only show their locations
+            // User is logged in: ONLY show their locations (strict isolation)
             descriptor = FetchDescriptor<LocationModel>(
-                predicate: #Predicate<LocationModel> { $0.userId == userId || $0.userId == nil },
+                predicate: #Predicate<LocationModel> { $0.userId == userId },
                 sortBy: [SortDescriptor(\.timestamp, order: .reverse)]
             )
         } else {
@@ -195,19 +198,27 @@ class LocationViewModel: ObservableObject {
         do {
             try context.save()
             loadSavedLocations(context: context)
+            
+            // Delete from Firebase if user is signed in
+            if let userId = authViewModel?.userId, let firebaseId = location.firebaseId {
+                if networkMonitor.isConnected {
+                    Task {
+                        do {
+                            try await syncService.deleteLocationFromFirebase(locationId: firebaseId, userId: userId)
+                        } catch {
+                            print("Failed to delete location from Firebase: \(error.localizedDescription)")
+                        }
+                    }
+                }
+            }
         } catch {
             errorMessage = "Failed to delete location: \(error.localizedDescription)"
         }
     }
     
     private func reverseGeocode(location: CLLocation) {
-        // Use MKReverseGeocodingRequest (MapKit API) - replaces deprecated CLGeocoder in iOS 26.0
-        guard let request = MKReverseGeocodingRequest(location: location) else {
-                   locationName = "Unknown"
-                   return
-               }
-        
-        request.getMapItems { [weak self] mapItems, error in
+        // Use CLGeocoder for reverse geocoding (public iOS API, deprecated but still supported)
+        geocoder.reverseGeocodeLocation(location) { [weak self] placemarks, error in
             guard let self = self else { return }
             
             if let error = error {
@@ -215,8 +226,8 @@ class LocationViewModel: ObservableObject {
                 return
             }
             
-            if let mapItem = mapItems?.first {
-                self.locationName = self.formatAddress(from: mapItem)
+            if let placemark = placemarks?.first {
+                self.locationName = self.formatAddress(from: placemark)
             } else {
                 self.locationName = "Unknown"
             }
@@ -224,20 +235,15 @@ class LocationViewModel: ObservableObject {
     }
     
     func reverseGeocodeLocation(_ location: CLLocation, completion: @escaping (String) -> Void) {
-        // Use MKReverseGeocodingRequest (MapKit API) - replaces deprecated CLGeocoder in iOS 26.0
-        guard let request = MKReverseGeocodingRequest(location: location) else {
-            completion("Unknown")
-            return
-        }
-        
-        request.getMapItems { mapItems, error in
+        // Use CLGeocoder for reverse geocoding (public iOS API, deprecated but still supported)
+        geocoder.reverseGeocodeLocation(location) { placemarks, error in
             if let error = error {
                 completion("Unknown")
                 return
             }
             
-            if let mapItem = mapItems?.first {
-                let address = self.formatAddress(from: mapItem)
+            if let placemark = placemarks?.first {
+                let address = self.formatAddress(from: placemark)
                 completion(address)
             } else {
                 completion("Unknown")
@@ -245,16 +251,8 @@ class LocationViewModel: ObservableObject {
         }
     }
     
-    /// Formats an MKMapItem into a readable address string
-    /// Uses MKMapItem's name and placemark properties
-    private func formatAddress(from mapItem: MKMapItem) -> String {
-        // First, try to use MKMapItem's name property
-        if let name = mapItem.name, !name.isEmpty {
-            return name
-        }
-        
-        // Fallback: Use placemark to construct address (deprecated but still functional)
-        let placemark = mapItem.placemark
+    /// Formats a CLPlacemark into a readable address string
+    private func formatAddress(from placemark: CLPlacemark) -> String {
         var components: [String] = []
         
         // Street address

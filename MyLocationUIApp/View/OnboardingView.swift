@@ -133,21 +133,20 @@ struct OnboardingPageView: View {
     let page: OnboardingPage
     
     var body: some View {
-        VStack(spacing: 40) {
+        VStack(spacing: 32) {
             Spacer()
             
             // Image
             Image(systemName: page.imageName)
                 .font(.system(size: 100))
                 .foregroundColor(page.color)
-                .padding(.bottom, 20)
             
             // Title
             Text(page.title)
                 .font(.largeTitle)
                 .fontWeight(.bold)
                 .multilineTextAlignment(.center)
-                .padding(.horizontal)
+                .padding(.horizontal, 32)
             
             // Description
             Text(page.description)
@@ -155,6 +154,7 @@ struct OnboardingPageView: View {
                 .foregroundColor(.secondary)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 40)
+                .lineSpacing(4)
             
             Spacer()
         }

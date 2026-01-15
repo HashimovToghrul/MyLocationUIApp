@@ -81,6 +81,13 @@ struct FoldersView: View {
             }
             .onChange(of: authViewModel.isAuthenticated) { oldValue, newValue in
                 folderViewModel.loadFolders(context: modelContext)
+                
+                // If user just signed in, sync local folders to Firebase
+                if newValue && !oldValue {
+                    Task {
+                        await FirebaseSyncService.shared.syncLocalDataToFirebase(context: modelContext)
+                    }
+                }
             }
             .alert("delete_folder".localized, isPresented: $showDeleteAlert) {
                 Button("cancel".localized, role: .cancel) {

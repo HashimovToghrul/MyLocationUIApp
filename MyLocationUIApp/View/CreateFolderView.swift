@@ -26,7 +26,6 @@ struct CreateFolderView: View {
                     Text("folder_name".localized)
                 }
             }
-            .navigationTitle("create_folder".localized)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {

@@ -49,8 +49,11 @@
 
 // My Locations
 "my_locations_title" = "Мои Местоположения";
+"search_locations" = "Поиск местоположений";
 "no_locations_saved" = "Нет Сохраненных Местоположений";
 "tap_add_location_first" = "Нажмите 'Добавить Местоположение', чтобы сохранить первое местоположение";
+"no_search_results" = "Результаты не найдены";
+"try_different_search" = "Попробуйте другой поисковый запрос";
 "location_details" = "Детали Местоположения";
 "saved" = "Сохранено";
 "share" = "Поделиться";

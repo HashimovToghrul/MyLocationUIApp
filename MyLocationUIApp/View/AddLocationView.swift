@@ -57,7 +57,6 @@ struct AddLocationView: View {
     
     var body: some View {
         VStack(spacing: 0) {
-            
             // Map with floating center pin
             ZStack {
                 Map(position: $cameraPosition) {
@@ -65,7 +64,7 @@ struct AddLocationView: View {
                         UserAnnotation()
                     }
                 }
-                .frame(height: 420)
+                .frame(height: 470)
                 .mapStyle(.standard)
                 .onMapCameraChange { context in
                     let center = context.camera.centerCoordinate
@@ -81,73 +80,69 @@ struct AddLocationView: View {
                     .allowsHitTesting(false)
             }
             
-            // Title
-            VStack(alignment: .leading, spacing: 8) {
-                Text("location_title".localized)
-                    .font(.headline)
-                
-                TextField("enter_location_title".localized, text: $title)
-                    .textFieldStyle(.roundedBorder)
-            }
-            .padding()
-            
-            // Info
-            VStack(alignment: .leading, spacing: 10) {
-                HStack {
-                    Text("coordinates".localized + ":")
-                        .foregroundColor(.secondary)
-                    Spacer()
-                    Text(selectedLocationString)
-                        .fontWeight(.medium)
-                }
-                
-                HStack(alignment: .top) {
-                    Text("address".localized + ":")
-                        .foregroundColor(.secondary)
-                    Spacer()
-                    Text(selectedAddress)
-                        .fontWeight(.medium)
-                        .multilineTextAlignment(.trailing)
-                }
-                
-                if let current = viewModel.currentLocation {
-                    HStack {
-                        Spacer()
-                        Button {
-                            withAnimation {
-                                cameraPosition = .camera(
-                                    MapCamera(centerCoordinate: current.coordinate, distance: 1000)
-                                )
+            ScrollView {
+                VStack(spacing: 20) {
+                    // Title
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("location_title".localized)
+                            .font(.headline)
+                        
+                        TextField("enter_location_title".localized, text: $title)
+                            .textFieldStyle(.roundedBorder)
+                            .font(.system(size: 17))
+                            .frame(minHeight: 44)
+                    }
+                    .padding(.horizontal)
+                    .padding(.top, 16)
+                    
+                    // Info
+                    VStack(alignment: .leading, spacing: 12) {
+                        HStack(alignment: .top) {
+                            Text("address".localized + ":")
+                                .foregroundColor(.secondary)
+                            Spacer()
+                            Text(selectedAddress)
+                                .fontWeight(.medium)
+                                .multilineTextAlignment(.trailing)
+                        }
+                        
+                        if let current = viewModel.currentLocation {
+                            HStack {
+                                Spacer()
+                                Button {
+                                    withAnimation {
+                                        cameraPosition = .camera(
+                                            MapCamera(centerCoordinate: current.coordinate, distance: 1000)
+                                        )
+                                    }
+                                } label: {
+                                    Label("use_my_location".localized, systemImage: "location.fill")
+                                        .font(.subheadline)
+                                        .foregroundColor(.blue)
+                                }
                             }
-                        } label: {
-                            Label("use_my_location".localized, systemImage: "location.fill")
-                                .font(.caption)
-                                .foregroundColor(.blue)
+                            .padding(.top, 4)
                         }
                     }
+                    .padding(.horizontal)
+                    
+                    // Save
+                    Button {
+                        saveLocation()
+                    } label: {
+                        Label("save_location".localized, systemImage: "checkmark.circle.fill")
+                            .font(.headline)
+                            .foregroundColor(.white)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 14)
+                            .background(canSave ? Color.blue : Color.gray)
+                            .cornerRadius(12)
+                    }
+                    .disabled(!canSave)
+                    .padding(.horizontal)
+                    .padding(.bottom, 8)
                 }
             }
-            .padding(.horizontal)
-            
-            Spacer()
-            
-            // Save
-            Button {
-                saveLocation()
-            } label: {
-                HStack {
-                    Image(systemName: "checkmark.circle.fill")
-                    Text("save_location".localized)
-                }
-                .font(.headline)
-                .foregroundColor(.white)
-                .frame(maxWidth: .infinity)
-                .padding()
-                .background(canSave ? Color.blue : Color.gray)
-                .cornerRadius(12)
-            }
-            .disabled(!canSave)
-            .padding()
         }
         .navigationTitle("add_location_title".localized)
         .localized()

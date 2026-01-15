@@ -41,6 +41,7 @@ extension Notification.Name {
     static let networkConnected = Notification.Name("networkConnected")
     static let userDidSignOut = Notification.Name("userDidSignOut")
     static let requestSignIn = Notification.Name("requestSignIn")
+    static let userDidSignIn = Notification.Name("userDidSignIn")
 }
 
 // Extension to provide localized strings
